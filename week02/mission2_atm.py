@@ -46,12 +46,13 @@ while True:
     else:
         note_1000 = amount // 1000
         note_500 = amount % 1000 // 500
+        total_balance -= amount
         print()
         print("----------------- Receipt -----------------")
         print(f"Total Withdrawal Amount: {amount} tk")
         print(f"1000 Notes -> {note_1000}")
         print(f"500 Notes -> {note_500}")
-        print(f"Remaining Balance: {total_balance - amount} tk")
+        print(f"Remaining Balance: {total_balance} tk")
         print("-------------------------------------------")
 
     stat = input("Want Another Transaction? (y/n): ")
