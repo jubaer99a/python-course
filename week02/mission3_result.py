@@ -69,9 +69,9 @@ else:
     
     print("------------ Result Sheet 📄 ------------")
     print()
-    print("Name\t\tMarks\t\tGrade")
+    print(f"{'Name':<20}{'Makrs':<15}Grade")
     for i in range(n):
-        print(f"{students[i][0]}\t\t{students[i][1]}\t\t{students[i][2]}")   
+        print(f"{students[i][0]:<20}{students[i][1]:<15}{students[i][2]}")   
     
     print()
     print(f"Average Marks: {(sum / n):.2f}")

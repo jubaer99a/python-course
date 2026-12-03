@@ -12,7 +12,7 @@ print("100৳ Discount For Buying 5 or More Tickets")
 print()
 print("============= Main Menu 🎲 =============")
 
-total_sell = 0
+total_sales = 0
 booked_seat = 0
 ticket_price = 800
 
@@ -34,6 +34,10 @@ while True:
         
         tickets = int(tickets)
         
+        if tickets == 0:
+            print("Nothing To Book")
+            continue
+        
         if (tickets + booked_seat) > 40:
             print(f"[ Warning: Only {40 - booked_seat} Seats Are Available ]")
             continue
@@ -43,7 +47,7 @@ while True:
             
             while type not in ["n", "s", "c", "N", "S", "C"]:
                 print("Normal -> n, Student -> s, Children -> c")
-                type = input("Passanger {i + 1} Type: ")
+                type = input(f"Passanger {i + 1} Type: ")
             
             if type == "c" or type == "C":
                 total += ticket_price - (ticket_price * 0.5)
@@ -55,7 +59,7 @@ while True:
         if tickets >= 5:
             total -= 100
         
-        total_sell += total
+        total_sales += total
         booked_seat += tickets
         
         print("----------------- Receipt -----------------")
@@ -72,7 +76,7 @@ while True:
     elif choice == 3:
         print("---------- Today's Calculation ----------")
         print(f"Total Ticekt Sold: {booked_seat}")
-        print(f"Total Sell: {total_sell:.2f}৳")
+        print(f"Total Sales: {total_sales:.2f}৳")
     
     elif choice == 4:
         print("Counter Closed!")
