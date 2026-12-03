@@ -50,7 +50,7 @@ else:
 vat = (bill + 50) * 0.05
 
 
-# ekhane 50 holo demand charge ar 5% -> 0.05
+# ekhane 50 holo demand charge ar 5% vat -> 0.05
 
 if not isError:
     print()

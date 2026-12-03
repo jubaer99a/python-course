@@ -1,6 +1,7 @@
 
 # School Result Sheet Manager 📊
 
+
 print("=========== Result Sheet Manager 📊 ===========")
 
 n = int(input("Enter Student Count: "))
