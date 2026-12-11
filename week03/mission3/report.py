@@ -2,7 +2,7 @@ from shop_utils import *
 
 # Online Page Sells Report 📃
 
-print("======================== Online Page Sells Report 📃 ========================")
+print("======================== Online Page Sales Report 📃 ========================")
 print()
 
 orders = [
@@ -29,7 +29,12 @@ print("---------------------------------------------------------------------")
 print(f"{'Order Id':<16}{'Product Price':<20}{'Delivery Charge':<22}{'Total':<16}")
 for order in orders:
     product_amount = order_total(order)
-    delivery_amount = delivery_charge(order)
+    delivery_amount = 0
+    if product_amount >= 1500:
+        delivery_amount = 0
+    else:
+        delivery_amount = delivery_charge(order)
+    
     total = product_amount + delivery_amount
     
     total_sales += product_amount
@@ -71,10 +76,23 @@ for order in orders:
                 "total": total
             }
 
+
+sorted_product_sales = sorted(product_sales.items(), key=lambda item: item[1]["total"], reverse=True)
+
+print("-- Product Wise Sales ->")
+print(f"{'Product Name':<20}{'Quantity':<20}{'Total':<20}")
+
+for key,val in sorted_product_sales:
+    print(f"{key:<20}{val["qty"]:<20}{val["total"]:<20}")
+
+print("---------------------------------------------------------------------")
+
+sorted_district_wise_sales = sorted(district_wise_sales.items(), key=lambda item: item[1], reverse=True)
+
 print("-- Dsitrict Wise Sales ->")
 print(f"{'District':<20}{'Total':<20}")
 
-for key,val in district_wise_sales.items():
+for key,val in sorted_district_wise_sales:
     print(f"{key:<20}{val:<20}")
 
 # finding the best district
