@@ -39,12 +39,6 @@ def total_meal_count(members: dict):
         total_meals += val["meals"]
     return total_meals
 
-def total_deposit_amount(members: dict):
-    total = 0
-    for data in members.values():
-        total += data["deposit"]
-    return total
-
 def total_bazar_amount(bazar_list: list):
     total_bazar_tk = 0
     for val in bazar_list:
@@ -170,6 +164,25 @@ while True:
         total_meals = total_meal_count(members)
         total_bazar = total_bazar_amount(bazar_list)
         meal_rate = total_bazar / total_meals
+        total_deposit = 0
+        
+        # ke beshi bazar koreche?
+        
+        bazar_dict = {}
+        
+        beshi_bazar_name = "jubaer"
+        beshi_bazar_amount = 0
+        
+        for val in bazar_list:
+            if bazar_dict.get(val[1]):
+                bazar_dict[val[1]] += val[2]
+            else:
+                bazar_dict[val[1]] = val[2]
+        
+        for key,amount in bazar_dict.items():
+            if amount > beshi_bazar_amount:
+                beshi_bazar_name = key
+                beshi_bazar_amount = amount
         
         print("-------------- Monthly Expenses 💲 --------------")
         print(f"Date: {formatted}")
@@ -180,6 +193,8 @@ while True:
         
         for name,data in members.items():
             total_khoroch = data["meals"] * meal_rate
+            total_deposit += data["deposit"]
+            
             print("---------------------------------")
             print(f"{name} er jonno -> ")
             print(f"Khoroch -- {total_khoroch}")
@@ -188,7 +203,8 @@ while True:
             else:
                 print(f"Ferot pabe -- {data["deposit"] - total_khoroch} taka")
         
-        print(f"-- Remaining fund amount {total_deposit_amount(members) - (total_meals * meal_rate)} taka")
+        print(f"-- Shobcheye beshi bazar koreche - {beshi_bazar_name} (৳{beshi_bazar_amount})")
+        print(f"-- Remaining fund amount {total_deposit - (total_meals * meal_rate)} taka")
         
         print("------------------------------------------------")        
     
